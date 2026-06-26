@@ -36,9 +36,7 @@ public class ProductsTest extends BaseTest {
     @Test(description = "Logout returns the user to the login screen")
     public void logout_returnsToLogin() {
         LoginPage login = products.logout();
-        // login button reappears => we are back on the login page
-        login.attemptLogin("", "");
-        assertTrue(login.isErrorDisplayed(),
-                "After logout we should be back on the login page");
+        assertTrue(login.isLoaded(),
+                "After logout the login form should be shown again");
     }
 }

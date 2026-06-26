@@ -25,6 +25,11 @@ public class LoginPage extends BasePage {
         return this;
     }
 
+    /** True when the login form is shown — used to confirm we're on the login page. */
+    public boolean isLoaded() {
+        return isDisplayed(loginButton);
+    }
+
     public ProductsPage loginAs(String username, String password) {
         type(usernameField, username);
         type(passwordField, password);

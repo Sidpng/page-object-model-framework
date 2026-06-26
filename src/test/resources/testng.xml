@@ -2,6 +2,10 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="POM Framework Suite" verbose="1">
 
+    <listeners>
+        <listener class-name="com.pom.base.RetryListener"/>
+    </listeners>
+
     <test name="Login Tests">
         <classes>
             <class name="com.pom.tests.LoginTest"/>

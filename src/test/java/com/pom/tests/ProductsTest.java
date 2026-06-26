@@ -13,7 +13,7 @@ public class ProductsTest extends BaseTest {
 
     private ProductsPage products;
 
-    @BeforeMethod(dependsOnMethods = "setUp")
+    @BeforeMethod
     public void login() {
         products = new LoginPage(driver)
                 .open()

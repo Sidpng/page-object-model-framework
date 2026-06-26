@@ -47,4 +47,14 @@ public abstract class BasePage {
             return false;
         }
     }
+
+    /**
+     * JS-driven click. More reliable than a native click for elements behind
+     * CSS slide animations (e.g. the burger-menu logout link in headless).
+     */
+    protected void jsClick(By locator) {
+        WebElement el = waitForVisible(locator);
+        ((org.openqa.selenium.JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", el);
+    }
 }

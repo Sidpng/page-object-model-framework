@@ -45,7 +45,11 @@ public class ProductsPage extends BasePage {
 
     public LoginPage logout() {
         click(menuButton);
-        click(logoutLink);
+        // The side menu slides in via CSS animation; wait for the link to be
+        // visible, then JS-click to avoid the mid-animation "clickable but
+        // not interactable" race in headless Chrome.
+        waitForVisible(logoutLink);
+        jsClick(logoutLink);
         return new LoginPage(driver);
     }
 }
